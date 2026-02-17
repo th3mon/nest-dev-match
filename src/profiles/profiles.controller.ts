@@ -9,8 +9,7 @@ import {
   Post,
   Put,
 } from '@nestjs/common';
-import { CreateProfileDto } from './dto/create-profile.dto';
-import { UpdateProfile } from './dto/update-profile.dto';
+import { CreateProfileDto, UpdateProfile } from './dto';
 import { ProfilesService } from './profiles.service';
 
 @Controller('profiles')
