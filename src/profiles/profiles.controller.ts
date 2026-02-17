@@ -8,29 +8,25 @@ import {
   Param,
   Post,
   Put,
-  Query,
 } from '@nestjs/common';
 import { CreateProfileDto } from './dto/create-profile.dto';
 import { UpdateProfile } from './dto/update-profile.dto';
+import { ProfilesService } from './profiles.service';
 
 @Controller('profiles')
 export class ProfilesController {
+  constructor(private profilesService: ProfilesService) {}
+
   // GET /profiles
   @Get()
-  findAll(@Query('location') location: string) {
-    return [
-      {
-        location,
-      },
-    ];
+  findAll() {
+    return this.profilesService.findAll();
   }
 
   // GET /profiles/:id
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return {
-      id,
-    };
+    return this.profilesService.findOne(id);
   }
 
   // POST /profiles
