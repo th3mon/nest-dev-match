@@ -57,4 +57,14 @@ export class ProfilesService {
 
     return { id, name, description };
   }
+
+  remove(id: string) {
+    const profileId = this.profiles.findIndex((profile) => profile.id === id);
+
+    if (profileId < 0) {
+      throw new NotFoundException('Profile not found');
+    }
+
+    this.profiles.splice(profileId, 1);
+  }
 }
