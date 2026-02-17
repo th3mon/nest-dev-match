@@ -1,5 +1,6 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Put, Query } from '@nestjs/common';
 import { CreateProfileDto } from './dto/create-profile.dto';
+import { UpdateProfile } from './dto/update-profile.dto';
 
 @Controller('profiles')
 export class ProfilesController {
@@ -31,5 +32,17 @@ export class ProfilesController {
   }
 
   // PUT /profiles/:id
+  @Put(':id')
+  update(
+    @Param('id') id: string,
+    @Body() { name, description }: UpdateProfile,
+  ) {
+    return {
+      id,
+      name,
+      description,
+    };
+  }
+
   // DELETE /profiles/:id
 }
