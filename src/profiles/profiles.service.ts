@@ -7,18 +7,18 @@ import { ProfileNotFoundException } from './profile-not-found.exception';
 export class ProfilesService {
   private profiles = [
     {
-      id: '111',
+      id: randomUUID(),
       name: 'Explorer',
       description: 'Profile focused on exploration and discovery.',
     },
     {
-      id: '222',
+      id: randomUUID(),
       name: 'Builder',
       description:
         'Profile specialized in construction and resource management.',
     },
     {
-      id: '333',
+      id: randomUUID(),
       name: 'Survivor',
       description: 'Profile optimized for harsh environments and survival.',
     },
