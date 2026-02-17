@@ -40,11 +40,7 @@ export class ProfilesController {
     @Param('id') id: string,
     @Body() { name, description }: UpdateProfile,
   ) {
-    return {
-      id,
-      name,
-      description,
-    };
+    return this.profilesService.update(id, { name, description });
   }
 
   // DELETE /profiles/:id
