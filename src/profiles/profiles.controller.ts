@@ -1,4 +1,5 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { CreateProfileDto } from './dto/create-profile.dto';
 
 @Controller('profiles')
 export class ProfilesController {
@@ -21,6 +22,14 @@ export class ProfilesController {
   }
 
   // POST /profiles
+  @Post()
+  create(@Body() { name, description }: CreateProfileDto) {
+    return {
+      name,
+      description,
+    };
+  }
+
   // PUT /profiles/:id
   // DELETE /profiles/:id
 }
