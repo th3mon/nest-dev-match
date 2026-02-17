@@ -32,10 +32,7 @@ export class ProfilesController {
   // POST /profiles
   @Post()
   create(@Body() { name, description }: CreateProfileDto) {
-    return {
-      name,
-      description,
-    };
+    return this.profilesService.create({ name, description });
   }
 
   // PUT /profiles/:id
